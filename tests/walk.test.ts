@@ -58,12 +58,17 @@ test('walk does not follow symlinks', async (t) => {
   }
 });
 
-test('path helpers normalize Windows separators and block traversal', () => {
+test('path helpers normalize separators and block traversal on every platform', () => {
   assert.equal(toPosixPath('src\\config\\app.ts'), 'src/config/app.ts');
-  assert.equal(toRelativePosix('C:\\proj', 'C:\\proj\\src\\a.ts'), 'src/a.ts');
+  assert.equal(toPosixPath(path.join('src', 'config', 'app.ts')), 'src/config/app.ts');
+  assert.equal(toRelativePosix(path.resolve('proj'), path.resolve('proj', 'src', 'a.ts')), 'src/a.ts');
   assert.equal(isWithinRoot('/tmp/proj', '/tmp/proj/src/a.ts'), true);
   assert.equal(isWithinRoot('/tmp/proj', '/tmp/proj/../other/a.ts'), false);
   assert.equal(isWithinRoot('/tmp/proj', '/tmp/proj'), true);
+  if (process.platform === 'win32') {
+    assert.equal(toPosixPath('src' + String.fromCharCode(92) + 'config' + String.fromCharCode(92) + 'app.ts'), 'src/config/app.ts');
+    assert.equal(toRelativePosix('C:\\proj', 'C:\\proj\\src\\a.ts'), 'src/a.ts');
+  }
 });
 
 test('binary detection finds null bytes', () => {
