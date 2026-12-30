@@ -1,0 +1,24 @@
+{
+  "ignore": [
+    "fixtures/**",
+    "*.fixture.ts"
+  ],
+  "disabledRules": [
+    "secrets/generic-secret-assignment"
+  ],
+  "minSeverity": "low",
+  "failOn": "high",
+  "maxFileSize": "1MB",
+  "largeFileThreshold": "10MB",
+  "history": false,
+  "format": "terminal",
+  "scanners": {
+    "git": true,
+    "secrets": true,
+    "sensitive-files": true,
+    "large-files": true,
+    "gitignore": true,
+    "documentation": true,
+    "dependencies": true
+  }
+}
