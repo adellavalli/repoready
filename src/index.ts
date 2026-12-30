@@ -1,0 +1,18 @@
+export { scanProject, readVersion, ScanFailure, TOOL_NAME } from './core/scan.js';
+export { loadConfig, validateConfigObject, parseConfigText, defaultConfig, ConfigError, RECOMMENDED_CONFIG, CONFIG_FILE_NAME } from './core/config.js';
+export type { RepoReadyConfig } from './core/config.js';
+export type { Finding, ScanResult, ScanSummary, ScannerName, ScannerStatus, OutputFormat } from './core/types.js';
+export { OUTPUT_FORMATS, SCANNER_NAMES } from './core/types.js';
+export { walkProject, DEFAULT_SKIPPED_DIRS } from './core/walk.js';
+export { renderTerminal } from './reporters/terminal.js';
+export { renderJson } from './reporters/json.js';
+export { renderHtml } from './reporters/html.js';
+export { renderSarif, buildSarif } from './reporters/sarif.js';
+export { escapeHtml } from './utils/html.js';
+export { redactSecret, redactForDisplay } from './utils/redact.js';
+export { parseByteSize, formatBytes } from './utils/bytes.js';
+export { IgnoreMatcher } from './utils/glob.js';
+export { SEVERITIES, severityRank, meetsSeverity } from './utils/severity.js';
+export type { Severity } from './utils/severity.js';
+export { detectSecretsInLine, DETECTOR_RULE_IDS } from './scanners/secret-detectors.js';
+export { scanContentForSecrets } from './scanners/secrets.js';
