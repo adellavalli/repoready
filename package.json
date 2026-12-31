@@ -2,6 +2,7 @@
   "name": "repoready",
   "version": "1.0.0",
   "description": "A local-first project auditing CLI that detects exposed secrets, checks repository hygiene, audits documentation, identifies risky files, and generates professional security reports before GitHub publication.",
+  "author": "A.avalli",
   "license": "UNLICENSED",
   "keywords": [
     "audit",
